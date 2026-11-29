@@ -43,6 +43,7 @@ h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:12px}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none;margin-left:18px}footer a:hover{color:#fff}
+@media(min-width:900px){#projects .grid{grid-template-columns:repeat(3,1fr)}#projects .wide{grid-column:span 2}}
 @media(max-width:760px){.nav ul{display:none}.about{grid-template-columns:1fr}}
 </style>
 </head>
@@ -51,7 +52,7 @@ footer a{text-decoration:none;margin-left:18px}footer a:hover{color:#fff}
   <a class="brand" href="#top" aria-label="Ironwerk AI home">
     <svg width="36" height="36" viewBox="0 0 100 100" aria-hidden="true"><polygon points="50,6 88,28 88,72 50,94 12,72 12,28" fill="none" stroke="#96a4b6" stroke-width="9"/><text x="50" y="62" font-family="Inter,Arial" font-weight="700" font-size="32" fill="#fff" text-anchor="middle">IW</text><circle cx="75" cy="26" r="7" fill="#ff7a1a"/></svg>
     <span>Ironwerk <b>AI</b></span></a>
-  <ul><li><a href="#services">Services</a></li><li><a href="#approach">Approach</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#services">Services</a></li><li><a href="#projects">Projects</a></li><li><a href="#approach">Approach</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
   <a class="btn" href="#contact">Book a call</a>
 </div></header>
 
@@ -74,6 +75,18 @@ footer a{text-decoration:none;margin-left:18px}footer a:hover{color:#fff}
   </div>
 </div></section>
 
+<section id="projects"><div class="wrap">
+  <h2>Projects and research</h2>
+  <p class="sub">What we have built and tested so far. Each one is a working prototype or research result that we adapt to your systems in a pilot.</p>
+  <div class="grid">
+    <div class="card wide"><div class="ico">R</div><h3>Decision-support AI agent</h3><p>An agent that explains business data using your own targets, rules, responsibilities and recent changes, and asks when its evidence is not enough instead of guessing. Master's research: matched an expert's reference answers in 8 of 8 test cases. Applicable to ERP, MES, BI and machine data.</p><p style="margin-top:10px"><a href="https://github.com/rahulgupta-techlab/thesis-ai-agent-process-intelligence-overview" target="_blank" rel="noopener">Research overview &rarr;</a></p></div>
+    <div class="card"><div class="ico">D</div><h3>Document intelligence</h3><p>Classifies invoices, receipts, contracts and CVs, extracts structured data, checks it with ordinary code (totals, dates, missing clauses) and answers questions with page citations.</p><p style="margin-top:10px;color:var(--steel)">Demo on request</p></div>
+    <div class="card"><div class="ico">E</div><h3>Evaluation harness for AI agents</h3><p>Tests whether LLM, RAG and tool-using agents work reliably before they ship: task success, tool-call accuracy, groundedness, refusal behaviour, latency and cost.</p><p style="margin-top:10px"><a href="https://github.com/rahulgupta-techlab/agent-eval-platform" target="_blank" rel="noopener">Agent eval &rarr;</a> &nbsp; <a href="https://github.com/rahulgupta-techlab/llm-eval-harness" target="_blank" rel="noopener">LLM eval &rarr;</a></p></div>
+    <div class="card"><div class="ico">S</div><h3>LLM security gateway</h3><p>A drop-in proxy between your apps and any LLM: blocks prompt injection, keeps secrets inside your network, redacts personal data and logs every decision.</p><p style="margin-top:10px"><a href="https://github.com/rahulgupta-techlab/llm-security-gateway" target="_blank" rel="noopener">Open source &rarr;</a></p></div>
+    <div class="card"><div class="ico">M</div><h3>Guarded data access for agents</h3><p>An MCP server that lets AI agents query databases and documents through narrow, validated, read-only tools instead of raw access.</p><p style="margin-top:10px"><a href="https://github.com/rahulgupta-techlab/mcp-knowledge-server" target="_blank" rel="noopener">Open source &rarr;</a></p></div>
+  </div>
+</div></section>
+
 <section id="approach"><div class="wrap">
   <h2>How we work</h2>
   <p class="sub">Small steps, measurable results, no black boxes.</p>
@@ -91,8 +104,8 @@ footer a{text-decoration:none;margin-left:18px}footer a:hover{color:#fff}
     <p class="sub" style="margin-bottom:0">Ironwerk AI is an independent AI studio based in Stuttgart.</p>
   </div>
   <div>
-    <p>Ironwerk AI was founded by <strong>Rahul Gupta</strong>, an AI engineer with an MSc in Data Analytics and Decision Science from RWTH Aachen University and hands-on experience in industrial AI, applied research and enterprise software.</p>
-    <p style="margin-top:14px;color:var(--muted)">He has built agentic AI systems with retrieval and evaluation frameworks, production ML platforms on Kubernetes, and edge-to-cloud IoT platforms. Selected open-source work is on <a href="https://github.com/rahulgupta-techlab" target="_blank" rel="noopener">GitHub</a> and his <a href="https://rahulgupta-techlok.github.io/i/" target="_blank" rel="noopener">portfolio</a>.</p>
+    <p>Ironwerk AI was founded by <strong>Rahul Gupta</strong>, an AI engineer who studied Data Analytics and Decision Science (M.Sc.) at RWTH Aachen University, with hands-on experience in industrial AI, applied research and enterprise software.</p>
+    <p style="margin-top:14px;color:var(--muted)">He builds agentic AI systems with retrieval, evaluation and security guardrails, as well as ML pipelines and data platforms. Selected open-source work is on <a href="https://github.com/rahulgupta-techlab" target="_blank" rel="noopener">GitHub</a> and his <a href="https://rahulgupta-techlok.github.io/i/" target="_blank" rel="noopener">portfolio</a>.</p>
   </div>
 </div></section>
 
