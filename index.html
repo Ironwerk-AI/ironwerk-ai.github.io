@@ -62,8 +62,14 @@ section,#top{scroll-margin-top:72px}
   .nav ul a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
   .nav ul li:last-child a{border-bottom:0}
   header.open .nav ul{display:flex}
+  .tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 14px 8px;margin-top:-6px}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs a{flex:0 0 auto;text-decoration:none;font-size:13px;color:var(--muted);padding:5px 10px;border-radius:999px;border:1px solid transparent}
+  .tabs a.active{color:#fff;border-color:var(--line);background:var(--card)}
+  section,#top{scroll-margin-top:110px}
   .about{grid-template-columns:1fr}
 }
+@media(min-width:761px){.tabs{display:none}}
 </style>
 </head>
 <body>
@@ -76,7 +82,9 @@ section,#top{scroll-margin-top:72px}
     <a class="btn" href="#contact">Book a call</a>
     <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="menu" aria-expanded="false">&#9776;</button>
   </div>
-</div></header>
+</div>
+<nav class="tabs" aria-label="Sections"><a href="#services">Services</a><a href="#projects">Projects</a><a href="#approach">Approach</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</header>
 
 <main id="top">
 <div class="hero"><div class="wrap">
@@ -161,6 +169,13 @@ document.getElementById('y').textContent=new Date().getFullYear();
   function set(open){h.classList.toggle('open',open);b.setAttribute('aria-expanded',open);b.setAttribute('aria-label',open?'Close menu':'Open menu');b.innerHTML=open?'&times;':'&#9776;';}
   b.addEventListener('click',function(){set(!h.classList.contains('open'))});
   document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){set(false)})});
+  var tabs=document.querySelectorAll('.tabs a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
+      tabs.forEach(function(t){var on=t.getAttribute('href')==='#'+e.target.id;t.classList.toggle('active',on);if(on&&t.scrollIntoView&&window.innerWidth<=760){t.parentNode.scrollTo({left:t.offsetLeft-14,behavior:'smooth'})}});
+    })},{rootMargin:'-45% 0px -50% 0px'});
+    ['services','projects','approach','about','contact'].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+  }
 })();
 </script>
 </body>
