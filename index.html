@@ -137,6 +137,16 @@ section,#top{scroll-margin-top:72px}
   .values{margin-top:40px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.cform{max-width:560px;margin:0 auto;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
+.cform-k{font-weight:700;font-size:18px;margin-bottom:14px;color:#fff}
+.cform label{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px}
+.cform input,.cform textarea{width:100%;box-sizing:border-box;background:var(--navy);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
+.cform input[aria-invalid=true],.cform textarea[aria-invalid=true]{border-color:#ff5a5a}
+.cform textarea{resize:vertical;min-height:96px}
+.cform .btn{width:100%;margin-top:18px;border:0;cursor:pointer;font-size:16px}
+.cform-note{font-size:13px;color:var(--muted);margin-top:12px}
+.cform-note.err{color:#ff8a8a}
 </style>
 </head>
 <body>
@@ -249,9 +259,24 @@ section,#top{scroll-margin-top:72px}
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
-  <h2>Save time. Save budget.</h2>
-  <p class="sub" style="margin:0 auto 26px">Send us your use case. We reply within two working days.</p>
-  <div class="contact-links"><a class="btn" href="mailto:hello@ironwerkai.de?subject=Our%20use%20case&amp;body=Company%3A%20%0D%0AUse%20case%3A%20%0D%0ADocuments%20or%20data%20involved%3A%20%0D%0A">hello@ironwerkai.de</a><a class="btn ghost" href="tel:+4915565062092">+49 155 650 62092</a></div>
+  <p class="eyebrow">Save time. Save budget.</p>
+  <h2>Let's Transform Your Business</h2>
+  <p class="sub" style="margin:0 auto 26px">Discover how secure AI, data intelligence and intelligent automation can improve your business operations.</p>
+  <form id="consult" class="cform" novalidate>
+    <p class="cform-k">Get in touch</p>
+    <label for="cf-name">Full name</label>
+    <input id="cf-name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+    <label for="cf-email">Business email</label>
+    <input id="cf-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required>
+    <label for="cf-company">Company name</label>
+    <input id="cf-company" name="company" type="text" placeholder="Your company" autocomplete="organization">
+    <label for="cf-need">What are you looking for?</label>
+    <textarea id="cf-need" name="need" rows="4" placeholder="AI agents, data intelligence, automation..." required></textarea>
+    <button class="btn" type="submit">Request a Consultation</button>
+    <p class="cform-note" id="cf-status" role="status" aria-live="polite">This form does not store or send any data itself. It opens your email program with your request ready to send to hello@ironwerkai.de. See <a href="datenschutz.html">Datenschutz</a>.</p>
+  </form>
+  <p style="margin-top:26px;color:var(--muted)">Prefer to write directly? We reply within two working days.</p>
+  <div class="contact-links"><a class="btn ghost" href="mailto:hello@ironwerkai.de">hello@ironwerkai.de</a><a class="btn ghost" href="tel:+4915565062092">+49 155 650 62092</a></div>
   <p style="margin-top:18px;color:var(--muted)"><a href="https://www.linkedin.com/company/ironwerkai/" target="_blank" rel="noopener">Follow Ironwerk AI on LinkedIn</a></p>
 </div></section>
 </main>
@@ -275,6 +300,23 @@ document.getElementById('y').textContent=new Date().getFullYear();
     })},{rootMargin:'-45% 0px -50% 0px'});
     ['services','approach','projects','about','contact'].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
   }
+})();
+(function(){
+  var f=document.getElementById('consult');if(!f)return;
+  var st=document.getElementById('cf-status'),note=st.innerHTML;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var bad=null;
+    ['cf-name','cf-email','cf-need'].forEach(function(id){var el=document.getElementById(id);var ok=el.checkValidity()&&el.value.trim()!=='';el.setAttribute('aria-invalid',ok?'false':'true');if(!ok&&!bad)bad=el;});
+    if(bad){st.className='cform-note err';st.textContent='Please fill in your name, a valid email and what you are looking for.';bad.focus();return;}
+    var v=function(id){return document.getElementById(id).value.trim();};
+    var co=v('cf-company');
+    var subject='Consultation request'+(co?' - '+co:'');
+    var body='Full name: '+v('cf-name')+'\nBusiness email: '+v('cf-email')+'\nCompany: '+(co||'-')+'\n\nWhat are you looking for?\n'+v('cf-need')+'\n';
+    window.location.href='mailto:hello@ironwerkai.de?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    st.className='cform-note';
+    st.innerHTML='Your email program should now open with the request. Please press send there. If nothing opened, write to <a href="mailto:hello@ironwerkai.de">hello@ironwerkai.de</a>.';
+  });
 })();
 </script>
 </body>
