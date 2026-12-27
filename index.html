@@ -156,6 +156,8 @@ section,#top{scroll-margin-top:72px}
 .lang{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;line-height:1}.lang:hover{color:#fff}
 .brand span,.nav-actions .btn,.lang{white-space:nowrap}
 @media(max-width:560px){.nav-actions{gap:6px}.nav-actions .btn{padding:9px 10px;font-size:13px}.lang{padding:8px 7px;font-size:13px}.brand{font-size:18px;gap:8px}.brand img{width:32px;height:32px}}
+.check-steps{max-width:920px;margin:0 auto 30px;text-align:left}.cs-k{font-weight:700;color:#fff;margin-bottom:12px;text-align:center}.check-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;counter-reset:s}.check-steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;counter-increment:s}.check-steps li::before{content:counter(s);display:block;color:var(--orange);font-weight:800;font-size:22px;margin-bottom:4px}.check-steps b{display:block;color:#fff;margin-bottom:4px}.check-steps li span{color:var(--muted);font-size:14px}
+.foot-brand{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.foot-tag{color:var(--steel);font-style:italic}
 </style>
 </head>
 <body>
@@ -286,6 +288,15 @@ section,#top{scroll-margin-top:72px}
   <p class="eyebrow">Save time. Save budget.</p>
   <h2>Let's Transform Your Business</h2>
   <p class="sub" style="margin:0 auto 26px">Discover how secure AI, data intelligence and intelligent automation can improve your business operations.</p>
+  <div class="check-steps" aria-label="How the free use-case check works">
+    <p class="cs-k">How the free use-case check works</p>
+    <ol>
+      <li><b>Short call</b><span>30–45 minutes about your process, documents and questions.</span></li>
+      <li><b>Your questions</b><span>You send 10–20 typical questions and a few sample documents. No personal data needed.</span></li>
+      <li><b>We test</b><span>We run them through our tested building blocks for search, documents and evaluation.</span></li>
+      <li><b>Your results</b><span>What works, where it fails and what a pilot would need. Free and without obligation.</span></li>
+    </ol>
+  </div>
   <form id="consult" class="cform" novalidate>
     <p class="cform-k">Free use-case check</p>
     <label for="cf-name">Full name</label>
@@ -306,7 +317,7 @@ section,#top{scroll-margin-top:72px}
 </main>
 
 <footer><div class="wrap">
-  <span>&copy; <span id="y">2026</span> Ironwerk AI, Germany</span>
+  <span class="foot-brand"><img src="logo-mark.png" width="26" height="26" alt=""><span>&copy; <span id="y">2026</span> Ironwerk AI, Germany</span><span class="foot-tag">Engineering Intelligence for Business.</span></span>
   <span><a href="https://www.linkedin.com/company/ironwerkai/" target="_blank" rel="noopener">LinkedIn</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></span>
 </div></footer>
 <script>
