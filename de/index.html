@@ -52,71 +52,207 @@ a{color:inherit}
 .skip{position:absolute;left:-9999px;top:10px;z-index:30;background:var(--orange);color:#111;font-weight:700;padding:8px 14px;border-radius:8px;text-decoration:none}
 .skip:focus{left:12px}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:10;background:rgba(12,22,38,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* header */
+header{position:sticky;top:0;z-index:10;background:rgba(12,22,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:20px}
 .brand b{color:var(--orange)}
 .nav ul{display:flex;gap:26px;list-style:none;font-size:15px;color:var(--muted)}
 .nav ul a{text-decoration:none}.nav ul a:hover{color:#fff}
-.btn{display:inline-block;background:var(--orange);color:#111;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px}
-.btn.ghost{background:transparent;color:#fff;border:1px solid var(--steel)}
-.hero{padding:96px 0 64px;background:radial-gradient(900px 400px at 85% 10%,#1b3157 0,transparent 60%)}
+.nav-actions{display:flex;align-items:center;gap:10px}
+.menu-btn{display:none;background:transparent;border:1px solid var(--steel);border-radius:10px;width:44px;height:44px;color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.lang{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;line-height:1}.lang:hover{color:#fff}
+.brand span,.nav-actions .btn,.lang{white-space:nowrap}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--orange);color:#111;font:inherit;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:10px;border:1px solid var(--orange);cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:#ff8f40;border-color:#ff8f40}
+.btn.ghost{background:transparent;color:#fff;border-color:var(--steel)}
+.btn.ghost:hover{border-color:#fff;background:rgba(255,255,255,.05)}
+.btn svg.i{width:19px;height:19px;stroke-width:2}
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 60px;background:radial-gradient(900px 400px at 85% 10%,#1b3157 0,transparent 60%)}
+.hero>.wrap{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;top:0;right:0;bottom:0;width:48%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='98' viewBox='0 0 28 49'%3E%3Cpath fill='%23315486' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E") right top/56px 98px;opacity:.45;-webkit-mask-image:radial-gradient(70% 75% at 85% 40%,#000 0,transparent 100%);mask-image:radial-gradient(70% 75% at 85% 40%,#000 0,transparent 100%);pointer-events:none}
 .eyebrow{color:var(--orange);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
-h1{font-size:clamp(36px,5.6vw,62px);line-height:1.08;margin:14px 0 14px;max-width:820px}
-.tagline{font-size:clamp(19px,2.4vw,24px);font-weight:600;color:#fff;margin-bottom:14px}
-.lead{font-size:clamp(17px,2vw,20px);color:var(--muted);max-width:720px}
-.cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
-.values{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
-.values b{display:block;color:#fff;font-size:15px;margin-bottom:4px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;margin:14px 0;max-width:960px;letter-spacing:-.01em}
+.tagline{font-size:clamp(18px,2.2vw,23px);font-weight:600;color:#fff;margin-bottom:12px}
+.lead{font-size:clamp(16px,1.7vw,18.5px);color:var(--muted);max-width:740px}
+.cta{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+.cta-note{font-size:14px;color:var(--muted);margin-top:12px;max-width:640px}
+.scroll-cue{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;color:var(--steel);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600}
+.scroll-cue:hover{color:#fff}
+.scroll-cue i{display:block;width:1.5px;height:24px;background:currentColor;opacity:.8;transform-origin:top;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(min-width:981px){
+  .hero{--hp:clamp(28px,6vh,84px);padding:var(--hp) 0 calc(var(--hp) + 46px)}
+  h1{font-size:clamp(34px,min(5.4vw,8.4vh),60px)}
+}
+@media(min-width:981px) and (max-height:700px){h1{margin:10px 0}.tagline{font-size:19px;margin-bottom:8px}.lead{font-size:16px}.cta{margin-top:18px}.cta-note{margin-top:8px}}
+@media(max-width:980px){.scroll-cue,.hero::after{display:none}}
+/* values band */
+.band{border-top:1px solid var(--line);background:rgba(19,34,58,.55);padding:26px 0}
+.values{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.values b{display:block;color:#fff;font-size:15px;margin-bottom:2px}
 .values b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--orange);margin-right:9px;vertical-align:middle}
-.values p{color:var(--muted);font-size:14px}
-section{padding:80px 0;border-top:1px solid var(--line)}
-h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin-bottom:12px}
-.sub{color:var(--muted);max-width:680px;margin-bottom:36px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-.card h3{font-size:18px;margin:12px 0 8px}
-.card p{color:var(--muted);font-size:15px}
-.ico{width:40px;height:40px;border-radius:10px;background:rgba(255,122,26,.12);display:grid;place-items:center;color:var(--orange);font-weight:700}
-.steps .num{font-size:30px;font-weight:800;color:var(--orange)}
-.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 12px;margin:4px 6px 0 0;font-size:13px;color:var(--muted)}
-/* Why start from zero */
-.why{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
-.checks{list-style:none}
-.checks li{position:relative;padding-left:36px;margin:18px 0}
-.checks li::before{content:"";position:absolute;left:4px;top:.35em;width:14px;height:8px;border-left:3px solid var(--orange);border-bottom:3px solid var(--orange);transform:rotate(-45deg)}
-.checks b{display:block;font-size:19px;color:#fff}
-.checks span{color:var(--muted);font-size:15px}
-.base{background:linear-gradient(135deg,var(--card),var(--navy2));border:1px solid rgba(255,122,26,.4);border-radius:16px;padding:30px}
-.base h3{font-size:clamp(21px,2.4vw,26px);line-height:1.25;margin-bottom:10px}
-.base p{color:var(--muted);margin-bottom:18px}
-/* Trust */
-.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 34px}
-.trust h3{font-size:16px;margin-bottom:4px;padding-left:26px;position:relative}
-.trust h3::before{content:"";position:absolute;left:0;top:.3em;width:14px;height:14px;border-radius:4px;border:2px solid var(--orange)}
-.trust p{color:var(--muted);font-size:15px;padding-left:26px}
-.fine{margin-top:30px;color:var(--muted);font-size:14px;max-width:760px}
-/* About */
-.about{display:grid;grid-template-columns:1fr 1.3fr;column-gap:40px;row-gap:22px;align-items:center}
-.about .a-intro{grid-column:1;grid-row:1}
-.about .a-bio{grid-column:2;grid-row:1/span 2}
-.about .founder{grid-column:1;grid-row:2;display:flex;align-items:center;gap:18px}
-.founder img{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--line)}
-.founder b{display:block;font-size:17px}.founder span{color:var(--muted);font-size:14px}
-/* Contact */
-.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.values p{color:var(--muted);font-size:14px;line-height:1.5}
+/* sections */
+section{padding:68px 0;border-top:1px solid var(--line)}
+section,#top{scroll-margin-top:72px}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.2;margin:8px 0 12px}
+.sub{color:var(--muted);max-width:700px}
+.sec-head{margin-bottom:34px}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;color:var(--muted)}
+.ico{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(255,122,26,.12);color:var(--orange);display:grid;place-items:center}
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.svc{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.svc h3{font-size:17px;line-height:1.3;margin-bottom:5px}
+.svc p{color:var(--muted);font-size:14.5px;line-height:1.5}
+.focus{margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--muted);font-size:14.5px}
+.focus strong{color:#fff;margin-right:6px}
+/* four ways */
+.ways-wrap{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.ways{list-style:none;display:grid;gap:12px}
+.ways li{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.tag{justify-self:start;font-weight:700;font-size:13px;color:var(--orange);background:rgba(255,122,26,.12);border-radius:8px;padding:5px 10px;letter-spacing:.02em}
+.ways b{display:block;color:#fff;font-size:16px;line-height:1.35}
+.ways span{color:var(--muted);font-size:14.5px;line-height:1.5}
+.demo{background:linear-gradient(160deg,#1a2e4d,#0f1b2e);border:1px solid rgba(255,122,26,.35);border-radius:18px;padding:22px;box-shadow:0 30px 60px -40px #000}
+.demo-k{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);font-weight:700;margin-bottom:16px}
+.demo-k::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange)}
+.q{margin-left:auto;width:fit-content;max-width:88%;background:var(--orange);color:#111;font-weight:600;border-radius:14px 14px 4px 14px;padding:11px 14px;font-size:15px;line-height:1.45}
+.a{margin-top:14px;max-width:96%;background:var(--navy);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:14px 16px;font-size:14.5px}
+.a ul{list-style:none;margin-top:8px}
+.a li{padding:7px 0;border-top:1px solid var(--line);color:var(--muted)}
+.a li b{color:#fff;font-weight:600}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:12.5px;color:var(--steel);align-items:center}
+.src i{font-style:normal;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.demo-foot{margin-top:14px;font-size:13px;color:var(--steel)}
+/* projects */
+.cases{display:grid;gap:22px}
+.case{display:grid;grid-template-columns:.85fr 1.15fr;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.case:nth-child(even) .case-vis{order:2}
+.case-vis{padding:30px;background:radial-gradient(420px 260px at 20% 0%,rgba(255,122,26,.16),transparent 70%),linear-gradient(160deg,#1a2e4d,#0f1b2e);display:flex;flex-direction:column;justify-content:center;gap:16px;min-height:250px}
+.metric{font-size:clamp(56px,7vw,84px);font-weight:800;line-height:1;color:#fff;letter-spacing:-.03em}
+.metric-l{color:var(--muted);font-size:15px;max-width:250px;line-height:1.45}
+.flow{list-style:none;display:grid;gap:10px}
+.flow li{position:relative;display:flex;align-items:center;gap:10px;background:rgba(12,22,38,.75);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-weight:600;font-size:14.5px}
+.flow li svg.i{width:18px;height:18px;color:var(--steel)}
+.flow li.hl{border-color:var(--orange);color:#fff;box-shadow:0 0 0 3px rgba(255,122,26,.12)}
+.flow li.hl svg.i{color:var(--orange)}
+.flow li+li::before{content:"";position:absolute;left:22px;top:-11px;width:1.5px;height:10px;background:var(--steel)}
+.case-body{padding:30px 32px}
+.vtag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.case h3{font-size:clamp(21px,2.2vw,26px);line-height:1.25;margin:8px 0 10px}
+.case p{color:var(--muted);font-size:15.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.status{margin-top:16px;font-size:14px;font-weight:600;color:var(--steel);display:flex;align-items:center;gap:8px}
+.status.hot{color:var(--orange)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.more-btn{display:flex;margin:26px auto 0}
+.more-btn .pm{font-size:19px;line-height:1;font-weight:500}
+.more{margin-top:22px}
+.more[hidden]{display:none}
+.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.mini h3{font-size:17px;margin:14px 0 6px;line-height:1.3}
+.mini p{color:var(--muted);font-size:14.5px;line-height:1.5}
+.mini .status{margin-top:12px}
+/* steps */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,122,26,.14);color:var(--orange);font-weight:800;margin-bottom:12px}
+.steps b{display:block;color:#fff;margin-bottom:4px}
+.steps span{color:var(--muted);font-size:14.5px;line-height:1.5}
+.after{margin-top:22px;color:var(--muted);max-width:780px}
+.after strong{color:#fff}
+/* get to know */
+.open-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.open-tile{display:flex;flex-direction:column;gap:8px;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .15s,border-color .2s}
+.open-tile:hover{transform:translateY(-3px);border-color:var(--steel)}
+.ot-k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--orange);font-weight:700}
+.open-tile b{font-size:20px;line-height:1.25;color:#fff}
+.ot-d{color:var(--muted);font-size:14.5px;line-height:1.5;flex:1}
+.ot-go{font-weight:600;font-size:14.5px;color:#fff;margin-top:4px}
+.open-tile:hover .ot-go{color:var(--orange)}
+/* contact */
 .contact{text-align:center;background:linear-gradient(180deg,var(--navy2),var(--navy))}
+.contact h2{font-size:clamp(30px,4.4vw,48px);line-height:1.12;max-width:800px;margin:10px auto 14px;letter-spacing:-.01em}
+.contact h2 em{font-style:normal;color:var(--orange)}
+.contact .sub{margin:0 auto}
+.actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.booking{scroll-margin-top:84px;max-width:780px;margin:28px auto 0;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:left}
+.booking[hidden]{display:none}
+.bk-head{display:flex;align-items:center;gap:14px;padding:2px 4px 14px}
+.bk-head b{display:block;font-size:17px;line-height:1.3;color:#fff}
+.bk-head small{color:var(--muted);font-size:13.5px}
+.bk-close{margin-left:auto;padding:7px 14px;font-size:13px}
+.bk-frame{border-radius:14px;overflow:hidden;background:#fff}
+.bk-frame iframe{display:block;width:100%;height:700px;border:0}
+.bk-note{color:var(--steel);font-size:12.5px;margin:10px 4px 0}
+.person{display:inline-flex;align-items:center;gap:12px;margin-top:32px;color:var(--muted);font-size:15px;text-align:left;max-width:560px}
+.person img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--line);flex:none}
+.person b{color:#fff;font-weight:600}
+.clinks{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 26px;margin-top:18px;font-size:15px}
+.clinks a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+.clinks a:hover{color:#fff;border-bottom-color:var(--orange)}
 footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{text-decoration:none;margin-left:18px}footer span a:first-child{margin-left:0}footer a:hover{color:#fff}
-@media(min-width:900px){#services .grid,#projects .grid{grid-template-columns:repeat(3,1fr)}#projects .wide{grid-column:span 2}}
-.nav-actions{display:flex;align-items:center;gap:10px}
-.menu-btn{display:none;background:transparent;border:1px solid var(--steel);border-radius:10px;width:44px;height:44px;color:#fff;font-size:22px;line-height:1;cursor:pointer}
-section,#top{scroll-margin-top:72px}
+.foot-brand{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.foot-tag{color:var(--steel);font-style:italic}
+/* layers */
+html.layer-open{overflow:hidden}
+dialog.layer{width:min(920px,calc(100% - 40px));max-width:none;max-height:calc(100vh - 48px);margin:auto;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--navy);color:var(--text);box-shadow:0 40px 100px -30px #000;overflow:hidden;flex-direction:column}
+dialog.layer[open]{display:flex;animation:layerIn .22s ease-out}
+dialog.layer::backdrop{background:rgba(5,10,20,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@keyframes layerIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.layer-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 28px 16px;border-bottom:1px solid var(--line)}
+.layer-bar h2{font-size:clamp(22px,2.8vw,30px);margin:4px 0 0}
+.layer-close{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:#fff;font-size:26px;line-height:1;cursor:pointer;flex:none;font-family:inherit}
+.layer-close:hover{border-color:var(--orange)}
+.layer-body{padding:24px 28px 32px;overflow:auto}
+.layer-body .sub{margin-bottom:22px}
+.trust{display:grid;grid-template-columns:repeat(2,1fr);gap:22px 34px}
+.trust h3{font-size:16px;margin-bottom:4px;padding-left:26px;position:relative;color:#fff}
+.trust h3::before{content:"";position:absolute;left:0;top:.3em;width:14px;height:14px;border-radius:4px;border:2px solid var(--orange)}
+.trust p{color:var(--muted);font-size:15px;padding-left:26px}
+.fine{margin-top:26px;color:var(--muted);font-size:14px}
+.checks{list-style:none}
+.checks li{position:relative;padding-left:36px;margin:0 0 18px}
+.checks li::before{content:"";position:absolute;left:4px;top:.35em;width:14px;height:8px;border-left:3px solid var(--orange);border-bottom:3px solid var(--orange);transform:rotate(-45deg)}
+.checks b{display:block;font-size:18px;color:#fff}
+.checks span{color:var(--muted);font-size:15px}
+.base{margin-top:8px;background:linear-gradient(135deg,var(--card),var(--navy2));border:1px solid rgba(255,122,26,.4);border-radius:16px;padding:24px}
+.base h3{font-size:clamp(20px,2.2vw,24px);line-height:1.25;margin-bottom:8px}
+.base p{color:var(--muted);margin-bottom:14px}
+.base div{display:flex;flex-wrap:wrap;gap:8px}
+.about-l{display:grid;grid-template-columns:180px 1fr;gap:30px;align-items:start}
+.about-l img{width:180px;height:180px;border-radius:18px;object-fit:cover;border:1px solid var(--line)}
+.about-l .lede{font-size:18px;color:#fff;margin-bottom:14px}
+.about-l p{margin-bottom:14px}
+.about-l .muted{color:var(--muted)}
+.who b{display:block;color:#fff}.who span{color:var(--muted);font-size:14px}
+.about-l .btn{margin-top:6px}
+.cform label{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px}
+.cform label:first-child{margin-top:0}
+.cform input,.cform textarea{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
+.cform input:focus,.cform textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
+.cform input[aria-invalid=true],.cform textarea[aria-invalid=true]{border-color:#ff5a5a}
+.cform textarea{resize:vertical;min-height:96px}
+.cform .btn{width:100%;margin-top:18px;font-size:16px}
+.cform-note{font-size:13px;color:var(--muted);margin-top:12px}
+.cform-note.err{color:#ff8a8a}
+/* responsive */
 @media(max-width:960px){
   .values{grid-template-columns:1fr 1fr}
-  .why{grid-template-columns:1fr;gap:30px}
-  .trust{grid-template-columns:1fr 1fr}
+  .svc-grid,.mini-grid{grid-template-columns:1fr 1fr}
+  .ways-wrap{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .open-grid{grid-template-columns:1fr}
+  .case{grid-template-columns:1fr}
+  .case:nth-child(even) .case-vis{order:0}
+  .case-vis{min-height:0}
 }
 @media(max-width:760px){
   .nav{position:relative}
@@ -131,33 +267,33 @@ section,#top{scroll-margin-top:72px}
   .tabs a{flex:0 0 auto;text-decoration:none;font-size:13px;color:var(--muted);padding:5px 10px;border-radius:999px;border:1px solid transparent}
   .tabs a.active{color:#fff;border-color:var(--line);background:var(--card)}
   section,#top{scroll-margin-top:110px}
-  .about{grid-template-columns:1fr}
-  .about .a-intro,.about .a-bio,.about .founder{grid-column:1;grid-row:auto}
+  dialog.layer{width:100%;max-height:92vh;margin:auto auto 0;border-radius:20px 20px 0 0}
+  .layer-bar{padding:14px 18px 12px}
+  .layer-body{padding:18px 18px 28px}
+  .trust{grid-template-columns:1fr}
+  .about-l{grid-template-columns:1fr;gap:18px}
+  .about-l img{width:120px;height:120px}
 }
 @media(min-width:761px){.tabs{display:none}}
 @media(max-width:560px){
-  .hero{padding:64px 0 48px}
-  .values,.trust{grid-template-columns:1fr}
-  .values{margin-top:40px}
+  .hero{padding:52px 0 44px}
+  .svc-grid,.mini-grid,.steps{grid-template-columns:1fr}
+  .values{gap:14px 16px}.values b{font-size:14px}.values p{font-size:13px}.band{padding:20px 0}
+  .svc{padding:16px;gap:14px}.ico{width:38px;height:38px;border-radius:10px}
+  .case-vis.fl{display:none}.case-vis{padding:22px 22px 0;background:none}.metric{font-size:52px}
+  .steps li{padding:16px}.steps li::before{width:30px;height:30px;margin-bottom:8px}
+  .booking{scroll-margin-top:116px}
+  .sec-head{margin-bottom:26px}
+  .ways{grid-template-columns:1fr 1fr;gap:10px}.ways li{grid-template-columns:1fr;gap:8px;padding:14px}.ways div span{display:none}.ways b{font-size:15px}
+  .steps li{display:grid;grid-template-columns:30px 1fr;column-gap:12px;align-items:start}.steps li::before{grid-row:1/span 2;margin:0}.steps li b,.steps li span{grid-column:2}
+  .open-tile{padding:18px;gap:6px}.open-tile b{font-size:18px}
+  .case-vis,.case-body{padding:22px}
+  .booking{padding:10px}
+  .bk-frame iframe{height:860px}
+  .nav-actions{gap:6px}.nav-actions .btn{padding:9px 10px;font-size:13px}.lang{padding:8px 7px;font-size:13px}.brand{font-size:18px;gap:8px}.brand img{width:32px;height:32px}
+  section{padding:52px 0}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.cform{max-width:560px;margin:0 auto;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px}
-.cform-k{font-weight:700;font-size:18px;margin-bottom:14px;color:#fff}
-.cform label{display:block;font-size:14px;color:var(--muted);margin:12px 0 6px}
-.cform input,.cform textarea{width:100%;box-sizing:border-box;background:var(--navy);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:inherit}
-.cform input:focus,.cform textarea:focus{outline:2px solid var(--orange);outline-offset:1px;border-color:var(--orange)}
-.cform input[aria-invalid=true],.cform textarea[aria-invalid=true]{border-color:#ff5a5a}
-.cform textarea{resize:vertical;min-height:96px}
-.cform .btn{width:100%;margin-top:18px;border:0;cursor:pointer;font-size:16px}
-.cform-note{font-size:13px;color:var(--muted);margin-top:12px}
-.cform-note.err{color:#ff8a8a}
-.ico.tag{width:auto;padding:0 12px;font-size:14px;letter-spacing:.02em;justify-self:start;display:inline-grid}
-.cta-note{font-size:14px;color:var(--muted);margin-top:14px;max-width:640px}
-.lang{color:var(--muted);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:9px 10px;line-height:1}.lang:hover{color:#fff}
-.brand span,.nav-actions .btn,.lang{white-space:nowrap}
-@media(max-width:560px){.nav-actions{gap:6px}.nav-actions .btn{padding:9px 10px;font-size:13px}.lang{padding:8px 7px;font-size:13px}.brand{font-size:18px;gap:8px}.brand img{width:32px;height:32px}}
-.check-steps{max-width:920px;margin:0 auto 30px;text-align:left}.cs-k{font-weight:700;color:#fff;margin-bottom:12px;text-align:center}.check-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;counter-reset:s}.check-steps li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;counter-increment:s}.check-steps li::before{content:counter(s);display:block;color:var(--orange);font-weight:800;font-size:22px;margin-bottom:4px}.check-steps b{display:block;color:#fff;margin-bottom:4px}.check-steps li span{color:var(--muted);font-size:14px}
-.foot-brand{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap}.foot-tag{color:var(--steel);font-style:italic}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-cue i{animation:none;transform:none}dialog.layer[open]{animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -166,14 +302,14 @@ section,#top{scroll-margin-top:72px}
   <a class="brand" href="#top" aria-label="Ironwerk AI Startseite">
     <img src="/logo-mark.png" width="38" height="38" alt="">
     <span>Ironwerk <b>AI</b></span></a>
-  <ul id="menu"><li><a href="#services">Leistungen</a></li><li><a href="#approach">So arbeiten wir</a></li><li><a href="#projects">Projekte</a></li><li><a href="#about">Über uns</a></li><li><a href="#contact">Kontakt</a></li></ul>
+  <ul id="menu"><li><a href="#services">Leistungen</a></li><li><a href="#projects">Projekte</a></li><li><a href="#approach">So arbeiten wir</a></li><li><a href="#about" data-open="layer-about">Über uns</a></li><li><a href="#contact">Kontakt</a></li></ul>
   <div class="nav-actions">
     <a class="lang" href="/" hreflang="en" lang="en" title="English">EN</a>
-    <a class="btn" href="#contact">Gratis-Check</a>
+    <a class="btn" href="#contact" data-book>Gratis-Check</a>
     <button class="menu-btn" type="button" aria-label="Menü öffnen" aria-controls="menu" aria-expanded="false">&#9776;</button>
   </div>
 </div>
-<nav class="tabs" aria-label="Bereiche"><a href="#services">Leistungen</a><a href="#approach">So arbeiten wir</a><a href="#projects">Projekte</a><a href="#about">Über uns</a><a href="#contact">Kontakt</a></nav>
+<nav class="tabs" aria-label="Bereiche"><a href="#services">Leistungen</a><a href="#projects">Projekte</a><a href="#approach">So arbeiten wir</a><a href="#about" data-open="layer-about">Über uns</a><a href="#contact">Kontakt</a></nav>
 </header>
 
 <main id="top">
@@ -181,138 +317,163 @@ section,#top{scroll-margin-top:72px}
   <div class="eyebrow">Optimieren &middot; Integrieren &middot; Absichern &middot; Transformieren</div>
   <h1>Bestehende Prozesse und Systeme intelligenter machen – mit KI.</h1>
   <p class="tagline">Sichere, zuverlässige KI auf Ihren eigenen Daten – getestet vor dem Go&#8209;live.</p>
-  <p class="lead">Wir arbeiten mit Ihrem Team zusammen und bringen KI in die Prozesse und Systeme, die Sie bereits nutzen – vom ersten Anwendungsfall bis zur Lösung im täglichen Einsatz. Mit Sitz in Deutschland, Fokus auf kleine und mittlere Unternehmen, tätig in der gesamten EU. Statt bei null anzufangen, bauen wir auf erprobten Prototypen für sichere KI- und Datenplattformen auf, mit Guardrails und Evaluierung vom ersten Tag an.</p>
-  <div class="cta"><a class="btn" href="#contact">Kostenlosen Use-Case-Check anfragen</a><a class="btn ghost" href="#four-ways">Unsere Lösungen ansehen</a></div>
+  <p class="lead">Wir bringen KI in die Prozesse und Systeme, die Sie bereits nutzen – vom ersten Anwendungsfall bis zur Lösung im täglichen Einsatz. Mit Fokus auf kleine und mittlere Unternehmen in Deutschland und der EU, aufgebaut auf erprobten Bausteinen, statt bei null anzufangen.</p>
+  <div class="cta"><a class="btn" href="#contact" data-book>Kostenlosen Use-Case-Check buchen</a><a class="btn ghost" href="#services">Unsere Lösungen ansehen &darr;</a></div>
   <p class="cta-note">Kostenlos und unverbindlich: Wir testen den Ansatz an einer Auswahl Ihrer echten Fragen und zeigen Ihnen die Ergebnisse, bevor Sie entscheiden.</p>
-  <div class="values">
-    <div><b>Auf Ihren Daten aufgebaut</b><p>Ihre Dokumente, Datenbanken und Systeme statt generischer Antworten.</p></div>
-    <div><b>Sicher von Anfang an</b><p>Guardrails gegen Prompt Injection und Datenabfluss, Hosting nach Ihrer Freigabe.</p></div>
-    <div><b>Gemessen vor dem Go&#8209;live</b><p>Getestet an Ihren echten Fällen: Genauigkeit, Fehlerfälle und Kosten.</p></div>
-    <div><b>Passt in echte Abläufe</b><p>Menschliche Prüfung, wo es darauf ankommt, angebunden an die Tools, die Sie bereits nutzen.</p></div>
-  </div>
+</div>
+<a class="scroll-cue" href="#services" aria-label="Zu unseren Leistungen scrollen"><span>Scrollen</span><i aria-hidden="true"></i></a>
+</div>
+
+<div class="band"><div class="wrap values">
+  <div><b>Auf Ihren Daten aufgebaut</b><p>Ihre Dokumente, Datenbanken und Systeme statt generischer Antworten.</p></div>
+  <div><b>Sicher von Anfang an</b><p>Guardrails gegen Prompt Injection und Datenabfluss, Hosting nach Ihrer Freigabe.</p></div>
+  <div><b>Gemessen vor dem Go&#8209;live</b><p>Getestet an Ihren echten Fällen: Genauigkeit, Fehlerfälle und Kosten.</p></div>
+  <div><b>Passt in echte Abläufe</b><p>Menschliche Prüfung, wo es darauf ankommt, angebunden an die Tools, die Sie bereits nutzen.</p></div>
 </div></div>
 
-<section id="why"><div class="wrap why">
-  <div>
-    <h2>Warum bei null anfangen?</h2>
-    <ul class="checks">
-      <li><b>Wir bringen die Forschung mit</b><span>Angewandte KI-Forschung und praktische Industrieerfahrung.</span></li>
-      <li><b>Wir haben funktionierende Prototypen</b><span>Getestete Systeme für Wissenssuche, Dokumente, KI-Agenten und KI-Sicherheit.</span></li>
-      <li><b>Wir haben die Bausteine</b><span>Wiederverwendbare Bausteine für Datenpipelines, Integrationen, Evaluierung und Guardrails.</span></li>
-    </ul>
-  </div>
-  <div class="base">
-    <h3>Wir haben die Basis. Sie machen daraus Ihre Lösung.</h3>
-    <p>Erprobte Bausteine für sichere KI- und Datenplattformen, angepasst an Ihren Anwendungsfall und Ihre Daten.</p>
-    <div><span class="pill">Wissenssuche (RAG)</span><span class="pill">Dokumentenanalyse</span><span class="pill">KI-Agenten und Tools</span><span class="pill">Evaluierungs-Framework</span><span class="pill">LLM-Security-Gateway</span><span class="pill">Datenpipelines und MLOps</span></div>
-  </div>
-</div></section>
-
 <section id="services"><div class="wrap">
-  <h2>Was wir bauen</h2>
-  <p class="sub">Praktische KI, die zu Ihren bestehenden Abläufen passt – vom ersten Prototyp bis zum System, auf das sich Ihr Team täglich verlässt.</p>
-  <div class="grid">
-    <div class="card"><div class="ico">01</div><h3>KI und digitale Transformation</h3><p>Finden, wo sich KI in Ihren Prozessen lohnt, manuelle Schritte digitalisieren, Risiken bewerten und einen Rollout planen, den Ihr Team und Ihr Datenschutzbeauftragter mittragen.</p></div>
-    <div class="card"><div class="ico">02</div><h3>KI-Assistenten auf Ihren Daten</h3><p>Fragen in normaler Sprache stellen und Antworten aus Ihren eigenen Dokumenten, Handbüchern und Datenbanken erhalten, mit überprüfbaren Quellen (RAG).</p></div>
-    <div class="card"><div class="ico">03</div><h3>KI-Agenten und Automatisierung</h3><p>Agenten, die wiederkehrende Arbeit übernehmen, etwa E-Mails, PDFs und Tabellen auslesen, mit menschlicher Prüfung, wo es darauf ankommt.</p></div>
-    <div class="card"><div class="ico">04</div><h3>Sichere KI: Guardrails und Evaluierung</h3><p>Schutz vor Prompt Injection und Datenabfluss, Tests, die die Genauigkeit vor dem Go&#8209;live messen, und Monitoring im laufenden Betrieb.</p></div>
-    <div class="card"><div class="ico">05</div><h3>KI-Integration und Daten</h3><p>KI an die Systeme anbinden, die Sie bereits nutzen, von ERP, CRM und Dokumentensystemen bis zu Datenbanken und Cloud-Plattformen, mit zuverlässigen Datenpipelines.</p></div>
-    <div class="card"><div class="ico">06</div><h3>Individuelle Software</h3><p>Komplette Produktentwicklung, von Backend-APIs bis zu Weboberflächen, sicher betrieben in der Cloud oder auf Ihrer eigenen Infrastruktur.</p></div>
+  <div class="sec-head">
+    <p class="eyebrow">Leistungen</p>
+    <h2>Was wir bauen</h2>
+    <p class="sub">Praktische KI, die zu Ihren bestehenden Abläufen passt – vom ersten Prototyp bis zum System, auf das sich Ihr Team täglich verlässt.</p>
   </div>
-  <p class="sub" style="margin:26px 0 8px"><strong style="color:#fff">Fokus: kleine und mittlere Unternehmen (Mittelstand).</strong> Branchen:</p><div><span class="pill">Industrie</span><span class="pill">Finanzen</span><span class="pill">Versicherungen</span><span class="pill">Gesundheitswesen</span><span class="pill">Logistik</span><span class="pill">Beratung und Dienstleistungen</span></div>
+  <div class="svc-grid">
+    <div class="svc"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><div><h3>KI und digitale Transformation</h3><p>Finden, wo sich KI lohnt, manuelle Schritte digitalisieren und einen Rollout planen, den Ihr Datenschutzbeauftragter mitträgt.</p></div></div>
+    <div class="svc"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div><div><h3>KI-Assistenten auf Ihren Daten</h3><p>Antworten in normaler Sprache aus Ihren eigenen Dokumenten und Datenbanken, mit überprüfbaren Quellen.</p></div></div>
+    <div class="svc"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></div><div><h3>KI-Agenten und Automatisierung</h3><p>Agenten, die wiederkehrende Arbeit mit E-Mails, PDFs und Tabellen übernehmen, mit menschlicher Prüfung, wo es darauf ankommt.</p></div></div>
+    <div class="svc"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg></div><div><h3>Sichere KI: Guardrails und Evaluierung</h3><p>Schutz vor Prompt Injection und Datenabfluss sowie gemessene Genauigkeit vor dem Go&#8209;live.</p></div></div>
+    <div class="svc"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg></div><div><h3>KI-Integration und Daten</h3><p>KI angebunden an Ihr ERP, CRM, Ihre Dokumente und Datenbanken, über zuverlässige Datenpipelines.</p></div></div>
+    <div class="svc"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg></div><div><h3>Individuelle Software</h3><p>Von Backend-APIs bis zu Weboberflächen, betrieben in der Cloud oder auf Ihrer eigenen Infrastruktur.</p></div></div>
+  </div>
+  <div class="focus"><strong>Fokus: kleine und mittlere Unternehmen (Mittelstand).</strong><span class="pill">Industrie</span><span class="pill">Finanzen</span><span class="pill">Versicherungen</span><span class="pill">Gesundheitswesen</span><span class="pill">Logistik</span><span class="pill">Beratung und Dienstleistungen</span></div>
 </div></section>
 
 <section id="four-ways"><div class="wrap">
-<p class="eyebrow">Unternehmensdaten und Wissen</p>
-<h2>Ihre Unternehmensdaten: einmal verbunden, vierfach nutzbar.</h2>
-<p class="sub">Die meisten Unternehmen haben die Daten bereits. Sie liegen verteilt in ERP, Dokumenten, Tabellen und BI, und die Zahlen passen oft nicht zusammen. Wir verbinden sie einmal zu einer verlässlichen Quelle, ohne Ihre Systeme zu ersetzen, und machen sie überall nutzbar, wo Sie sie brauchen.</p>
-<div class="grid">
-<div class="card"><div class="ico tag">API</div><h3>Für Ihre Software</h3><p>Eine saubere Schnittstelle, damit Ihre bestehenden Anwendungen, von ERP bis CRM, mit denselben Zahlen arbeiten.</p></div>
-<div class="card"><div class="ico tag">MCP</div><h3>Für KI-Agenten</h3><p>Copilot, Claude oder Ihre eigenen Agenten erhalten sicheren, rein lesenden Zugriff über geprüfte Tools (Model Context Protocol).</p></div>
-<div class="card"><div class="ico tag">Dashboard</div><h3>Für Führungskräfte</h3><p>Kennzahlen wie Aufträge, Kosten und offene Vorgänge an einem Ort, aus derselben Quelle wie alles andere.</p></div>
-<div class="card"><div class="ico tag">Fragen</div><h3>In normaler Sprache</h3><p>Fragen Sie auf Deutsch oder Englisch, etwa zu einem Vertrag, einem Prozess oder einem Produkt, und erhalten Sie Antworten mit überprüfbaren Quellen.</p></div>
-</div>
-<p class="sub" style="margin:24px 0 0">Klein anfangen: Im kostenlosen Use-Case-Check testen wir den Ansatz an einer Auswahl Ihrer echten Fragen und zeigen Ihnen die Ergebnisse, bevor Sie entscheiden.</p>
-</div></section>
-
-<section id="approach"><div class="wrap">
-  <h2>Sie haben den Anwendungsfall. Wir haben den Startpunkt.</h2>
-  <p class="sub">Drei Schritte von Ihrem Problem zur funktionierenden Lösung.</p>
-  <div class="grid steps">
-    <div class="card"><div class="num">1</div><h3>Beschreiben Sie Ihr Problem</h3><p>Beschreiben Sie den Prozess, die Dokumente oder die Daten, die Sie verbessern möchten. Keine Vorbereitung nötig.</p></div>
-    <div class="card"><div class="num">2</div><h3>Wir passen an, was wir bereits gebaut haben</h3><p>Wir starten mit erprobten Bausteinen und passen sie an Ihren Anwendungsfall, Ihre Daten und Ihre Anforderungen an.</p></div>
-    <div class="card"><div class="num">3</div><h3>Sie testen und binden an</h3><p>Testen Sie die Lösung mit Ihren eigenen Daten und echten Fällen und binden Sie sie dann an Ihre Systeme an. Sie entscheiden auf Basis gemessener Ergebnisse.</p></div>
+  <div class="sec-head">
+    <p class="eyebrow">Unternehmensdaten und Wissen</p>
+    <h2>Ihre Unternehmensdaten: einmal verbunden, vierfach nutzbar.</h2>
+    <p class="sub">Die meisten Unternehmen haben die Daten bereits. Sie liegen verteilt in ERP, Dokumenten, Tabellen und BI, und die Zahlen passen oft nicht zusammen. Wir verbinden sie einmal zu einer verlässlichen Quelle, ohne Ihre Systeme zu ersetzen, und machen sie überall nutzbar, wo Sie sie brauchen.</p>
   </div>
-</div></section>
-
-<section id="trust"><div class="wrap">
-  <h2>Sicherheit und Vertrauen</h2>
-  <p class="sub">KI hilft nur, wenn Sie ihr Ihre Daten anvertrauen können. Diese Prinzipien gehören zu jedem Projekt.</p>
-  <div class="trust">
-    <div><h3>Ihre Daten bleiben unter Ihrer Kontrolle</h3><p>EU-Hosting oder Ihre eigenen Server, wo technisch möglich, mit Anbietern, die so eingerichtet sind, dass Ihre Daten nicht zum Training verwendet werden.</p></div>
-    <div><h3>DSGVO-bewusstes Design</h3><p>Personenbezogene Daten werden maskiert oder weggelassen, wo sie nicht benötigt werden. Wir beziehen Ihren Datenschutzbeauftragten von Anfang an ein.</p></div>
-    <div><h3>Zugriffsrechte</h3><p>Systeme werden danach gestaltet, wer in Ihrem Unternehmen was sehen darf.</p></div>
-    <div><h3>Guardrails</h3><p>Schutz vor Prompt Injection, Datenabfluss und unsicheren Ausgaben.</p></div>
-    <div><h3>Menschliche Aufsicht</h3><p>Menschen prüfen und geben frei, wo Entscheidungen wichtig sind.</p></div>
-    <div><h3>Erst getestet, dann überwacht</h3><p>Evaluierung an Ihren echten Fällen vor dem Start und Überwachung von Qualität und Kosten im Betrieb.</p></div>
+  <div class="ways-wrap">
+    <ul class="ways">
+      <li><span class="tag">API</span><div><b>Für Ihre Software</b><span>Eine saubere Schnittstelle, damit Ihre bestehenden Anwendungen, von ERP bis CRM, mit denselben Zahlen arbeiten.</span></div></li>
+      <li><span class="tag">MCP</span><div><b>Für KI-Agenten</b><span>Copilot, Claude oder Ihre eigenen Agenten erhalten sicheren, rein lesenden Zugriff über geprüfte Tools (Model Context Protocol).</span></div></li>
+      <li><span class="tag">Dashboard</span><div><b>Für Führungskräfte</b><span>Kennzahlen wie Aufträge, Kosten und offene Vorgänge an einem Ort, aus derselben Quelle wie alles andere.</span></div></li>
+      <li><span class="tag">Fragen</span><div><b>In normaler Sprache</b><span>Fragen Sie auf Deutsch oder Englisch, etwa zu einem Vertrag, einem Prozess oder einem Produkt, und erhalten Sie Antworten mit überprüfbaren Quellen.</span></div></li>
+    </ul>
+    <figure class="demo">
+      <figcaption class="demo-k">Beispiel mit Testdaten</figcaption>
+      <p class="q">Welche Lieferantenverträge enden vor dem 31. März?</p>
+      <div class="a">
+        <p>Drei Lieferantenverträge enden vor dem 31. März:</p>
+        <ul>
+          <li><b>Verpackungslieferant</b> &middot; endet am 28. Februar &middot; Kündigungsfrist 3 Monate</li>
+          <li><b>Logistikpartner</b> &middot; endet am 15. März &middot; Kündigungsfrist 1 Monat</li>
+          <li><b>IT-Dienstleister</b> &middot; endet am 31. März &middot; Kündigungsfrist 3 Monate</li>
+        </ul>
+        <p class="src"><span>Quellen:</span><i>Vertrag_Verpackung.pdf, S. 4</i><i>Vertrag_Logistik.pdf, S. 2</i><i>ERP: Lieferantenliste</i></p>
+      </div>
+      <p class="demo-foot">Dieselbe Antwort steht Ihrer Software über die API, Agenten über MCP und im Dashboard zur Verfügung.</p>
+    </figure>
   </div>
-  <p class="fine">Wir gestalten mit Blick auf Sicherheit und Compliance und dokumentieren das. Die finale Freigabe bleibt bei Ihrer IT und Ihrem Datenschutz.</p>
 </div></section>
 
 <section id="projects"><div class="wrap">
-  <h2>Projekte und Forschung</h2>
-  <p class="sub">Was wir bisher gebaut und getestet haben. Jeder Prototyp lässt sich in einem Pilotprojekt an Ihre Systeme und Daten anpassen. Live-Demos, Architektur und detaillierte Ergebnisse zeigen wir im persönlichen Gespräch.</p>
-  <div class="grid">
-    <div class="card wide"><div class="ico">Q</div><h3>Angebots- und Ausschreibungsassistent</h3><p>Liest Kundenanfragen (RFQs) und Ausschreibungsunterlagen, erfasst jede Anforderung und jedes Eignungskriterium, gleicht sie mit Ihren Produkten und früheren Angeboten ab, markiert Risiken, Abweichungen und Fristen und entwirft eine erste Antwort zur Prüfung durch Ihre Fachleute.</p><p style="margin-top:10px;color:var(--orange)">In Entwicklung: Pilotpartner gesucht</p></div>
-    <div class="card"><div class="ico">D</div><h3>Dokumentenanalyse</h3><p>Klassifiziert Rechnungen, Belege, Verträge und Lebensläufe, extrahiert strukturierte Daten, prüft sie mit klassischem Code (Summen, Daten, fehlende Klauseln) und beantwortet Fragen mit Seitenangaben.</p><p style="margin-top:10px;color:var(--steel)">Demo auf Anfrage</p></div>
-    <div class="card wide"><div class="ico">R</div><h3>KI-Agent zur Entscheidungsunterstützung</h3><p>Ein Agent, der Geschäftsdaten anhand Ihrer eigenen Ziele, Regeln, Zuständigkeiten und jüngsten Änderungen erklärt und nachfragt, wenn die Belege nicht ausreichen, statt zu raten. Im Test stimmte er in 8 von 8 Fällen mit den Referenzantworten eines Fachexperten überein. Anwendbar auf ERP-, CRM-, BI- und andere Geschäftsdaten.</p><p style="margin-top:10px;color:var(--steel)">Demo auf Anfrage</p></div>
-    <div class="card"><div class="ico">E</div><h3>Evaluierungs-Framework für KI-Agenten</h3><p>Prüft vor dem Go&#8209;live, ob LLM-, RAG- und Tool-nutzende Agenten zuverlässig arbeiten: Aufgabenerfolg, Genauigkeit der Tool-Aufrufe, Quellentreue, Ablehnungsverhalten, Latenz und Kosten.</p><p style="margin-top:10px;color:var(--steel)">Demo auf Anfrage</p></div>
-    <div class="card"><div class="ico">S</div><h3>LLM-Security-Gateway</h3><p>Ein Proxy zwischen Ihren Anwendungen und jedem LLM: blockiert Prompt Injection, hält Geheimnisse in Ihrem Netzwerk, schwärzt personenbezogene Daten und protokolliert jede Entscheidung.</p><p style="margin-top:10px;color:var(--steel)">Demo auf Anfrage</p></div>
-    <div class="card wide"><div class="ico">M</div><h3>Abgesicherter Datenzugriff für Agenten</h3><p>Ein MCP-Server, über den KI-Agenten Datenbanken und Dokumente über eng begrenzte, validierte, rein lesende Tools abfragen statt mit direktem Zugriff.</p><p style="margin-top:10px;color:var(--steel)">Demo auf Anfrage</p></div>
+  <div class="sec-head">
+    <p class="eyebrow">Projekte und Forschung</p>
+    <h2>Was wir gebaut und getestet haben</h2>
+    <p class="sub">Jeder Prototyp lässt sich in einem Pilotprojekt an Ihre Systeme und Daten anpassen. Live-Demos, Architektur und detaillierte Ergebnisse zeigen wir im persönlichen Gespräch.</p>
   </div>
+  <div class="cases">
+    <article class="case">
+      <div class="case-vis"><div class="metric">8/8</div><p class="metric-l">Referenzantworten eines Fachexperten im Test getroffen</p></div>
+      <div class="case-body">
+        <p class="vtag">KI-Agent &middot; Geschäftsdaten</p>
+        <h3>KI-Agent zur Entscheidungsunterstützung</h3>
+        <p>Ein Agent, der Geschäftsdaten anhand Ihrer eigenen Ziele, Regeln, Zuständigkeiten und jüngsten Änderungen erklärt und nachfragt, wenn die Belege nicht ausreichen, statt zu raten. Anwendbar auf ERP-, CRM-, BI- und andere Geschäftsdaten.</p>
+        <div class="chips"><span class="pill">KI-Agenten</span><span class="pill">Retrieval (RAG)</span><span class="pill">Evaluierung</span></div>
+        <p class="status">Demo auf Anfrage</p>
+      </div>
+    </article>
+    <article class="case">
+      <div class="case-vis fl"><ul class="flow" aria-label="Ablauf">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg>Kundenanfrage oder Ausschreibung</li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Anforderungen, Risiken und Fristen</li>
+        <li class="hl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>Erster Entwurf für Ihre Fachleute</li>
+      </ul></div>
+      <div class="case-body">
+        <p class="vtag">Dokumente &middot; Vertrieb</p>
+        <h3>Angebots- und Ausschreibungsassistent</h3>
+        <p>Liest Kundenanfragen (RFQs) und Ausschreibungsunterlagen, erfasst jede Anforderung und jedes Eignungskriterium, gleicht sie mit Ihren Produkten und früheren Angeboten ab, markiert Risiken, Abweichungen und Fristen und entwirft eine erste Antwort zur Prüfung durch Ihre Fachleute.</p>
+        <div class="chips"><span class="pill">Dokumentenanalyse</span><span class="pill">Retrieval (RAG)</span><span class="pill">Menschliche Prüfung</span></div>
+        <p class="status hot">In Entwicklung: Pilotpartner gesucht</p>
+      </div>
+    </article>
+    <article class="case">
+      <div class="case-vis fl"><ul class="flow" aria-label="Ablauf">
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8"/></svg>Ihre Anwendungen</li>
+        <li class="hl"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/></svg>Security-Gateway</li>
+        <li><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>Beliebiges LLM</li>
+      </ul></div>
+      <div class="case-body">
+        <p class="vtag">KI-Sicherheit</p>
+        <h3>LLM-Security-Gateway</h3>
+        <p>Ein Proxy zwischen Ihren Anwendungen und jedem LLM: blockiert Prompt Injection, hält Geheimnisse in Ihrem Netzwerk, schwärzt personenbezogene Daten und protokolliert jede Entscheidung.</p>
+        <div class="chips"><span class="pill">Prompt Injection</span><span class="pill">Schwärzung personenbezogener Daten</span><span class="pill">Audit-Log</span></div>
+        <p class="status">Demo auf Anfrage</p>
+      </div>
+    </article>
+  </div>
+  <button class="btn ghost more-btn" type="button" id="moreBtn" aria-expanded="false" aria-controls="moreProjects"><span class="t">Alle 6 Projekte zeigen</span> <span class="pm" aria-hidden="true">+</span></button>
+  <div class="more" id="moreProjects" hidden><div class="mini-grid">
+    <div class="mini"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg></div><h3>Dokumentenanalyse</h3><p>Klassifiziert Rechnungen, Belege, Verträge und Lebensläufe, extrahiert strukturierte Daten, prüft sie mit klassischem Code (Summen, Daten, fehlende Klauseln) und beantwortet Fragen mit Seitenangaben.</p><p class="status">Demo auf Anfrage</p></div>
+    <div class="mini"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></svg></div><h3>Evaluierungs-Framework für KI-Agenten</h3><p>Prüft vor dem Go&#8209;live, ob LLM-, RAG- und Tool-nutzende Agenten zuverlässig arbeiten: Aufgabenerfolg, Genauigkeit der Tool-Aufrufe, Quellentreue, Ablehnungsverhalten, Latenz und Kosten.</p><p class="status">Demo auf Anfrage</p></div>
+    <div class="mini"><div class="ico"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg></div><h3>Abgesicherter Datenzugriff für Agenten</h3><p>Ein MCP-Server, über den KI-Agenten Datenbanken und Dokumente über eng begrenzte, validierte, rein lesende Tools abfragen statt mit direktem Zugriff.</p><p class="status">Demo auf Anfrage</p></div>
+  </div></div>
 </div></section>
 
-<section id="about"><div class="wrap about">
-  <div class="a-intro">
-    <h2>Über uns</h2>
-    <p class="sub" style="margin-bottom:0">Ironwerk AI ist ein unabhängiger Dienstleister für KI und digitale Transformation mit Sitz in Deutschland, verfügbar für Projekte in Deutschland, der EU und weltweit.</p>
+<section id="approach"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">So arbeiten wir</p>
+    <h2>Sie haben den Anwendungsfall. Wir haben den Startpunkt.</h2>
+    <p class="sub">Am Anfang steht ein kostenloser Use-Case-Check: vier Schritte vom ersten Gespräch bis zu gemessenen Ergebnissen.</p>
   </div>
-  <div class="a-bio">
-    <p>Gegründet von <strong>Rahul Gupta</strong>, ausgebildet an der RWTH Aachen in Deutschland sowie am IIT Madras und am IET DAVV in Indien. Er hat praktische Erfahrung in industrieller KI, angewandter Forschung und Unternehmenssoftware und entwickelt agentische KI-Systeme mit Retrieval, Evaluierung und Sicherheits-Guardrails sowie ML-Pipelines und Datenplattformen.</p>
-    <p style="margin-top:14px;color:var(--muted)">Demos und technische Details früherer Projekte gibt es auf Anfrage.</p>
+  <ol class="steps">
+    <li><b>Kurzes Gespräch</b><span>30 Minuten zu Ihrem Prozess, Ihren Dokumenten und Fragen. Keine Vorbereitung nötig.</span></li>
+    <li><b>Ihre Fragen</b><span>Sie senden 10–20 typische Fragen und einige Beispieldokumente. Personenbezogene Daten sind nicht nötig.</span></li>
+    <li><b>Wir testen</b><span>Wir prüfen sie mit unseren erprobten Bausteinen für Suche, Dokumente und Evaluierung.</span></li>
+    <li><b>Ihre Ergebnisse</b><span>Was funktioniert, wo es hakt und was ein Pilotprojekt bräuchte. Kostenlos und unverbindlich.</span></li>
+  </ol>
+  <p class="after"><strong>Danach ein Pilotprojekt, wenn es sinnvoll ist:</strong> Wir passen die Bausteine an Ihre Daten an und binden sie an Ihre Systeme an. Sie entscheiden auf Basis gemessener Ergebnisse.</p>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="sec-head">
+    <p class="eyebrow">Lernen Sie uns kennen</p>
+    <h2>Sicherheit, Ansatz und wer wir sind</h2>
   </div>
-  <div class="founder"><img src="/rahul-gupta.jpg" alt="Rahul Gupta, Gründer von Ironwerk AI" width="112" height="112" loading="lazy"><div><b>Rahul Gupta</b><span>Gründer &middot; Engineer und KI-Forscher</span></div></div>
+  <div class="open-grid">
+    <a class="open-tile" href="#layer-trust" data-open="layer-trust"><span class="ot-k">Vertrauen</span><b>Sicherheit und Vertrauen</b><span class="ot-d">Ihre Daten unter Ihrer Kontrolle, DSGVO-bewusstes Design, Guardrails und menschliche Aufsicht in jedem Projekt.</span><span class="ot-go">Mehr erfahren &rarr;</span></a>
+    <a class="open-tile" href="#layer-base" data-open="layer-base"><span class="ot-k">Ansatz</span><b>Warum bei null anfangen?</b><span class="ot-d">Angewandte Forschung, funktionierende Prototypen und wiederverwendbare Bausteine für sichere KI- und Datenplattformen.</span><span class="ot-go">Mehr erfahren &rarr;</span></a>
+    <a class="open-tile" href="#layer-about" data-open="layer-about"><span class="ot-k">Über uns</span><b>Über Ironwerk AI</b><span class="ot-d">Ein unabhängiger Dienstleister für KI und digitale Transformation in Deutschland, gegründet von Rahul Gupta.</span><span class="ot-go">Mehr erfahren &rarr;</span></a>
+  </div>
 </div></section>
 
 <section id="contact" class="contact"><div class="wrap">
-  <p class="eyebrow">Zeit sparen. Budget sparen.</p>
-  <h2>Bringen wir Ihr Unternehmen gemeinsam voran</h2>
-  <p class="sub" style="margin:0 auto 26px">Erfahren Sie, wie sichere KI, Datenintelligenz und intelligente Automatisierung Ihre Geschäftsabläufe verbessern können.</p>
-  <div class="check-steps" aria-label="So funktioniert der kostenlose Use-Case-Check">
-    <p class="cs-k">So funktioniert der kostenlose Use-Case-Check</p>
-    <ol>
-      <li><b>Kurzes Gespräch</b><span>30–45 Minuten zu Ihrem Prozess, Ihren Dokumenten und Fragen.</span></li>
-      <li><b>Ihre Fragen</b><span>Sie senden 10–20 typische Fragen und einige Beispieldokumente. Personenbezogene Daten sind nicht nötig.</span></li>
-      <li><b>Wir testen</b><span>Wir prüfen sie mit unseren erprobten Bausteinen für Suche, Dokumente und Evaluierung.</span></li>
-      <li><b>Ihre Ergebnisse</b><span>Was funktioniert, wo es hakt und was ein Pilotprojekt bräuchte. Kostenlos und unverbindlich.</span></li>
-    </ol>
+  <p class="eyebrow">Kontakt</p>
+  <h2>Machen wir Ihr Unternehmen gemeinsam <em>intelligenter</em></h2>
+  <p class="sub">Starten Sie mit einem kostenlosen 30-minütigen Gespräch über Ihren Prozess, Ihre Dokumente und Fragen. Keine Vorbereitung nötig.</p>
+  <div class="actions">
+    <a class="btn" id="bookBtn" href="https://calendly.com/rahulgupta-eu/30min" target="_blank" rel="noopener" data-book aria-controls="booking" aria-expanded="false"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Kostenlosen Check buchen</a>
+    <a class="btn ghost" href="#layer-request" data-open="layer-request"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg>Anfrage senden</a>
   </div>
-  <form id="consult" class="cform" novalidate>
-    <p class="cform-k">Kostenloser Use-Case-Check</p>
-    <label for="cf-name">Vollständiger Name</label>
-    <input id="cf-name" name="name" type="text" placeholder="Ihr Name" autocomplete="name" required>
-    <label for="cf-email">Geschäftliche E-Mail</label>
-    <input id="cf-email" name="email" type="email" placeholder="sie@unternehmen.de" autocomplete="email" required>
-    <label for="cf-company">Unternehmen</label>
-    <input id="cf-company" name="company" type="text" placeholder="Ihr Unternehmen" autocomplete="organization">
-    <label for="cf-need">Wonach suchen Sie?</label>
-    <textarea id="cf-need" name="need" rows="4" placeholder="KI-Agenten, Datenintelligenz, Automatisierung …" required></textarea>
-    <button class="btn" type="submit">Kostenlosen Use-Case-Check anfragen</button>
-    <p class="cform-note" id="cf-status" role="status" aria-live="polite">Dieses Formular speichert und sendet selbst keine Daten. Es öffnet Ihr E-Mail-Programm mit Ihrer Anfrage an hello@ironwerkai.de. Siehe <a href="/datenschutz.html">Datenschutz</a>.</p>
-  </form>
-  <p style="margin-top:26px;color:var(--muted)">Lieber direkt schreiben? Wir antworten innerhalb von zwei Werktagen.</p>
-  <div class="contact-links"><a class="btn ghost" href="mailto:hello@ironwerkai.de">hello@ironwerkai.de</a><a class="btn ghost" href="tel:+4915565062092">+49 155 650 62092</a></div>
-  <p style="margin-top:18px;color:var(--muted)"><a href="https://www.linkedin.com/company/ironwerkai/" target="_blank" rel="noopener">Ironwerk AI auf LinkedIn folgen</a></p>
+  <div class="booking" id="booking" hidden>
+    <div class="bk-head"><div><b>Kostenlosen 30-Minuten-Check buchen</b><small>Wählen Sie einen passenden Termin. Sie erhalten eine Bestätigung per E-Mail.</small></div><button class="btn ghost bk-close" type="button" id="bookClose">Schließen</button></div>
+    <div class="bk-frame" id="bookFrame"></div>
+    <p class="bk-note">Die Buchung läuft über Calendly (USA); es gilt deren Datenschutzerklärung. Calendly wird erst geladen, wenn Sie die Buchung öffnen. Siehe <a href="/datenschutz.html">Datenschutz</a>.</p>
+  </div>
+  <p class="person"><img src="/rahul-gupta.jpg" alt="" width="50" height="50"><span>Sie sprechen direkt mit <b>Rahul Gupta</b>, dem Gründer. Wir antworten innerhalb von zwei Werktagen.</span></p>
+  <p class="clinks"><a href="mailto:hello@ironwerkai.de">hello@ironwerkai.de</a><a href="tel:+4915565062092">+49 155 650 62092</a><a href="https://www.linkedin.com/company/ironwerkai/" target="_blank" rel="noopener">LinkedIn</a></p>
 </div></section>
 </main>
 
@@ -320,6 +481,73 @@ section,#top{scroll-margin-top:72px}
   <span class="foot-brand"><img src="/logo-mark.png" width="26" height="26" alt=""><span>&copy; <span id="y">2026</span> Ironwerk AI, Deutschland</span><span class="foot-tag">Engineering Intelligence for Business.</span></span>
   <span><a href="https://www.linkedin.com/company/ironwerkai/" target="_blank" rel="noopener">LinkedIn</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></span>
 </div></footer>
+
+<dialog class="layer" id="layer-trust" aria-labelledby="lt-t">
+  <div class="layer-bar"><div><p class="eyebrow">Vertrauen</p><h2 id="lt-t">Sicherheit und Vertrauen</h2></div><button class="layer-close" type="button" data-close aria-label="Schließen">&times;</button></div>
+  <div class="layer-body">
+    <p class="sub">KI hilft nur, wenn Sie ihr Ihre Daten anvertrauen können. Diese Prinzipien gehören zu jedem Projekt.</p>
+    <div class="trust">
+      <div><h3>Ihre Daten bleiben unter Ihrer Kontrolle</h3><p>EU-Hosting oder Ihre eigenen Server, wo technisch möglich, mit Anbietern, die so eingerichtet sind, dass Ihre Daten nicht zum Training verwendet werden.</p></div>
+      <div><h3>DSGVO-bewusstes Design</h3><p>Personenbezogene Daten werden maskiert oder weggelassen, wo sie nicht benötigt werden. Wir beziehen Ihren Datenschutzbeauftragten von Anfang an ein.</p></div>
+      <div><h3>Zugriffsrechte</h3><p>Systeme werden danach gestaltet, wer in Ihrem Unternehmen was sehen darf.</p></div>
+      <div><h3>Guardrails</h3><p>Schutz vor Prompt Injection, Datenabfluss und unsicheren Ausgaben.</p></div>
+      <div><h3>Menschliche Aufsicht</h3><p>Menschen prüfen und geben frei, wo Entscheidungen wichtig sind.</p></div>
+      <div><h3>Erst getestet, dann überwacht</h3><p>Evaluierung an Ihren echten Fällen vor dem Start und Überwachung von Qualität und Kosten im Betrieb.</p></div>
+    </div>
+    <p class="fine">Wir gestalten mit Blick auf Sicherheit und Compliance und dokumentieren das. Die finale Freigabe bleibt bei Ihrer IT und Ihrem Datenschutz.</p>
+  </div>
+</dialog>
+
+<dialog class="layer" id="layer-base" aria-labelledby="lb-t">
+  <div class="layer-bar"><div><p class="eyebrow">Ansatz</p><h2 id="lb-t">Warum bei null anfangen?</h2></div><button class="layer-close" type="button" data-close aria-label="Schließen">&times;</button></div>
+  <div class="layer-body">
+    <ul class="checks">
+      <li><b>Wir bringen die Forschung mit</b><span>Angewandte KI-Forschung und praktische Industrieerfahrung.</span></li>
+      <li><b>Wir haben funktionierende Prototypen</b><span>Getestete Systeme für Wissenssuche, Dokumente, KI-Agenten und KI-Sicherheit.</span></li>
+      <li><b>Wir haben die Bausteine</b><span>Wiederverwendbare Bausteine für Datenpipelines, Integrationen, Evaluierung und Guardrails.</span></li>
+    </ul>
+    <div class="base">
+      <h3>Wir haben die Basis. Sie machen daraus Ihre Lösung.</h3>
+      <p>Erprobte Bausteine für sichere KI- und Datenplattformen, angepasst an Ihren Anwendungsfall und Ihre Daten.</p>
+      <div><span class="pill">Wissenssuche (RAG)</span><span class="pill">Dokumentenanalyse</span><span class="pill">KI-Agenten und Tools</span><span class="pill">Evaluierungs-Framework</span><span class="pill">LLM-Security-Gateway</span><span class="pill">Datenpipelines und MLOps</span></div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="layer" id="layer-about" aria-labelledby="la-t">
+  <div class="layer-bar"><div><p class="eyebrow">Über uns</p><h2 id="la-t">Über Ironwerk AI</h2></div><button class="layer-close" type="button" data-close aria-label="Schließen">&times;</button></div>
+  <div class="layer-body">
+    <div class="about-l">
+      <img src="/rahul-gupta.jpg" alt="Rahul Gupta, Gründer von Ironwerk AI" width="180" height="180" loading="lazy">
+      <div>
+        <p class="lede">Ironwerk AI ist ein unabhängiger Dienstleister für KI und digitale Transformation mit Sitz in Deutschland, verfügbar für Projekte in Deutschland, der EU und weltweit.</p>
+        <p>Gegründet von <strong>Rahul Gupta</strong>, ausgebildet an der RWTH Aachen in Deutschland sowie am IIT Madras und am IET DAVV in Indien. Er hat praktische Erfahrung in industrieller KI, angewandter Forschung und Unternehmenssoftware und entwickelt agentische KI-Systeme mit Retrieval, Evaluierung und Sicherheits-Guardrails sowie ML-Pipelines und Datenplattformen.</p>
+        <p class="muted">Demos und technische Details früherer Projekte gibt es auf Anfrage.</p>
+        <p class="who"><b>Rahul Gupta</b><span>Gründer &middot; Engineer und KI-Forscher</span></p>
+        <a class="btn ghost" href="https://www.linkedin.com/company/ironwerkai/" target="_blank" rel="noopener">Ironwerk AI auf LinkedIn folgen</a>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="layer" id="layer-request" aria-labelledby="lr-t">
+  <div class="layer-bar"><div><p class="eyebrow">Kostenloser Use-Case-Check</p><h2 id="lr-t">Anfrage senden</h2></div><button class="layer-close" type="button" data-close aria-label="Schließen">&times;</button></div>
+  <div class="layer-body">
+    <form id="consult" class="cform" novalidate>
+      <label for="cf-name">Vollständiger Name</label>
+      <input id="cf-name" name="name" type="text" placeholder="Ihr Name" autocomplete="name" required>
+      <label for="cf-email">Geschäftliche E-Mail</label>
+      <input id="cf-email" name="email" type="email" placeholder="sie@unternehmen.de" autocomplete="email" required>
+      <label for="cf-company">Unternehmen</label>
+      <input id="cf-company" name="company" type="text" placeholder="Ihr Unternehmen" autocomplete="organization">
+      <label for="cf-need">Wonach suchen Sie?</label>
+      <textarea id="cf-need" name="need" rows="4" placeholder="KI-Agenten, Datenintelligenz, Automatisierung …" required></textarea>
+      <button class="btn" type="submit">Kostenlosen Use-Case-Check anfragen</button>
+      <p class="cform-note" id="cf-status" role="status" aria-live="polite">Dieses Formular speichert und sendet selbst keine Daten. Es öffnet Ihr E-Mail-Programm mit Ihrer Anfrage an hello@ironwerkai.de. Siehe <a href="/datenschutz.html">Datenschutz</a>.</p>
+    </form>
+  </div>
+</dialog>
+
 <script>
 document.getElementById('y').textContent=new Date().getFullYear();
 (function(){
@@ -333,12 +561,44 @@ document.getElementById('y').textContent=new Date().getFullYear();
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;
       tabs.forEach(function(t){var on=t.getAttribute('href')==='#'+e.target.id;t.classList.toggle('active',on);if(on&&window.innerWidth<=760){t.parentNode.scrollTo({left:t.offsetLeft-14,behavior:'smooth'})}});
     })},{rootMargin:'-45% 0px -50% 0px'});
-    ['services','approach','projects','about','contact'].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
+    ['services','projects','approach','about','contact'].forEach(function(id){var s=document.getElementById(id);if(s)io.observe(s)});
   }
+  /* booking: Calendly loads only after a click */
+  var bb=document.getElementById('bookBtn'),bk=document.getElementById('booking'),fr=document.getElementById('bookFrame');
+  function openBooking(e){
+    if(e)e.preventDefault();set(false);
+    if(!fr.firstChild){
+      var f=document.createElement('iframe');
+      f.title='Kostenlosen Check bei Ironwerk AI buchen (Calendly)';
+      f.src=bb.href+'?embed_type=Inline&embed_domain='+encodeURIComponent(location.hostname||'localhost')+'&background_color=ffffff&text_color=0c1626&primary_color=c2410c';
+      fr.appendChild(f);
+    }
+    bk.hidden=false;bb.setAttribute('aria-expanded','true');
+    bk.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  document.querySelectorAll('[data-book]').forEach(function(el){el.addEventListener('click',openBooking)});
+  document.getElementById('bookClose').addEventListener('click',function(){bk.hidden=true;bb.setAttribute('aria-expanded','false');bb.focus()});
+  /* more projects */
+  var mb=document.getElementById('moreBtn'),mp=document.getElementById('moreProjects');
+  mb.addEventListener('click',function(){var o=mp.hidden;mp.hidden=!o;mb.setAttribute('aria-expanded',o);
+    mb.querySelector('.t').textContent=o?'Weniger Projekte zeigen':'Alle 6 Projekte zeigen';mb.querySelector('.pm').textContent=o?'\u2212':'+';});
+  /* layers */
+  document.querySelectorAll('[data-open]').forEach(function(el){
+    el.addEventListener('click',function(e){
+      var d=document.getElementById(el.getAttribute('data-open'));
+      if(!d||typeof d.showModal!=='function')return;
+      e.preventDefault();set(false);
+      d.showModal();d.querySelector('.layer-body').scrollTop=0;document.documentElement.classList.add('layer-open');
+    });
+  });
+  document.querySelectorAll('dialog.layer').forEach(function(d){
+    d.addEventListener('close',function(){document.documentElement.classList.remove('layer-open')});
+    d.addEventListener('click',function(e){if(e.target===d||e.target.hasAttribute('data-close'))d.close()});
+  });
 })();
 (function(){
   var f=document.getElementById('consult');if(!f)return;
-  var st=document.getElementById('cf-status'),note=st.innerHTML;
+  var st=document.getElementById('cf-status');
   f.addEventListener('submit',function(e){
     e.preventDefault();
     var bad=null;
